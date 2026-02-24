@@ -1,0 +1,16 @@
+// app/assets/stylesheets/pages/_chat.scss (or wherever you keep page styles)
+
+.chat-panel-left {
+  height: 75vh; // fixed-size feel; adjust as desired
+}
+
+.chat-panel-right {
+  height: 55vh; // fixed-size scroll area
+  overflow-y: auto;
+}
+
+// Optional: stop long messages from stretching the layout
+.chat-bubble {
+  max-width: 85%;
+  word-break: break-word;
+}

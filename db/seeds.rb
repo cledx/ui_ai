@@ -1,9 +1,29 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+puts "Cleaning DB..."
+User.destroy_all
+
+
+puts "Seeding..."
+user = User.new({
+  email:"test@test.com",
+  password: "123456"
+})
+user.save!
+puts "User Created"
+ui_component = UiComponent.new({
+  user_id: user.id,
+  name: "Test Component Name",
+  html: "Test HTML",
+  css: "Test CSS"
+})
+ui_component.save!
+puts "UI Component Created"
+message = Message.new({
+  user_id: user.id,
+  ui_component_id: ui_component.id,
+  content: "Message Test Content"
+})
+message.save!
+puts "Message Created"
+
+
+puts "Seeding Complete"

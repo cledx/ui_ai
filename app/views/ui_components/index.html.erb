@@ -1,0 +1,6 @@
+<h1>Components: </h1>
+<ul>
+<% @ui_components.each do |component| %>
+<li><%= component.name %> - <%= link_to 'Link', ui_components_path(component) %></li>
+<% end %>
+</ul>

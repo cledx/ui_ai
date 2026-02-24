@@ -1,0 +1,70 @@
+<%# app/views/chats/show.html.erb (or wherever this lives) %>
+
+<div class="container py-3">
+  <div class="row g-3">
+    <!-- LEFT: big fixed-size bordered container -->
+    <div class="col-12 col-lg-7">
+      <div class="border rounded chat-panel-left p-3 bg-white">
+        <%# left content here %>
+        <div class="text-muted small">fixed size container with border</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: dropdown + scrollable panel + input+submit -->
+   <div class="col-12 col-lg-5">
+
+  <%= simple_form_for @message, url: ui_component_messages_path(@ui_component.id), method: :post do |f| %>
+
+    <!-- Two dropdown selectors -->
+    <div class="d-flex justify-content-end gap-2 mb-2">
+
+      <!-- Bootstrap / No Bootstrap -->
+      <%= f.input :framework,
+                  as: :select,
+                  label: false,
+                  selected: "none",
+                  collection: [
+                    ["No Bootstrap", "none"],
+                    ["Bootstrap", "bootstrap"]
+                  ],
+                  input_html: { class: "form-select form-select-sm w-auto" } %>
+
+      <!-- CSS / SCSS -->
+      <%= f.input :styling,
+                  as: :select,
+                  label: false,
+                  selected: "css",
+                  collection: [
+                    ["CSS", "css"],
+                    ["SCSS", "scss"]
+                  ],
+                  input_html: { class: "form-select form-select-sm w-auto" } %>
+
+    </div>
+
+    <!-- Scrollable messages panel -->
+    <div class="border rounded chat-panel-right p-3 bg-white mb-3" id="chatMessages">
+      <div class="text-muted small">
+        fixed size container with border, scrollable
+      </div>
+    </div>
+
+    <!-- Chat input + submit -->
+    <div class="border rounded p-3 bg-white">
+      <div class="row g-2 align-items-end">
+        <div class="col-12">
+          <%= f.input :content,
+                      label: false,
+                      placeholder: "User chat input",
+                      input_html: { class: "form-control" } %>
+        </div>
+
+        <div class="col-12 d-flex justify-content-end">
+          <%= f.button :submit, "Submit", class: "btn btn-primary" %>
+        </div>
+      </div>
+    </div>
+
+  <% end %>
+</div>
+</div>

@@ -1,2 +1,8 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<div class="container justify-content-center align-items-center d-flex flex-column">
+    <% if current_user %>
+    <h1>Click below to go to your dashboard</h1>
+    <%= link_to 'To my dashboard', ui_components_path %>
+    <% else %>
+    <h1> Be sure to login! </h1>
+    <% end %>
+</div>
