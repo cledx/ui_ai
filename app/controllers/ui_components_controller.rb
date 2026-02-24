@@ -7,6 +7,8 @@ class UiComponentsController < ApplicationController
   def show
     @message = Message.new
     @message.ui_component_id = @ui_component.id
+    @message.framework = @ui_component.framework
+    @message.styling = @ui_component.styling
   end
 
   private
