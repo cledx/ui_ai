@@ -4,9 +4,15 @@
   <div class="row g-3">
     <!-- LEFT: big fixed-size bordered container -->
     <div class="col-12 col-lg-7">
-      <div class="border rounded chat-panel-left p-3 bg-white">
+      <div class="border rounded chat-panel-left p-3 bg-white d-flex align-items-center justify-content-center" id="html-content">
         <%# left content here %>
-        <div class="text-muted small">fixed size container with border</div>
+        <div class="text-muted small">
+          <% if @ui_component.html %>
+          <iframe id="preview-frame" data-controller="preview" data-preview-html-value="<%= @ui_component.html %>" data-preview-css-value="<%= @ui_component.css %>" style="width:550px; height:550px; border:0;"></iframe>
+          <% else %>
+          <p> No UI Component Loaded </p>
+          <% end %>
+          </div> 
       </div>
     </div>
 
@@ -42,8 +48,10 @@
 
     <!-- Scrollable messages panel -->
     <div class="border rounded chat-panel-right p-3 bg-white mb-3" id="chatMessages">
-      <div class="text-muted small">
-        fixed size container with border, scrollable
+      <div class="text-muted small" id="css">
+        <% if @ui_component.css %>
+        <%= @ui_component.css %>
+        <% end %>
       </div>
     </div>
 

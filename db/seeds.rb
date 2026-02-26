@@ -11,23 +11,23 @@ user.save!
 puts "User Created"
 ui_component = UiComponent.new({
   user_id: user.id,
-  name: "Test Component Name",
-  html: "Test HTML",
-  css: "Test CSS",
-  framework: "Bootstrap",
-  styling: "SCSS"
+  name: "New Component",
+  html: "No HTML Yet",
+  css: "No CSS Yet",
+  framework: "bootstrap",
+  styling: "scss"
 })
 ui_component.save!
 puts "UI Component Created"
-message = Message.new({
-  user_id: user.id,
-  ui_component_id: ui_component.id,
-  content: "Message Test Content",
-  framework: "bootstrap",
-  styling: "SCSS"
-})
-message.save!
-puts "Message Created"
+# message = Message.new({
+#   user_id: user.id,
+#   ui_component_id: ui_component.id,
+#   content: "Message Test Content",
+#   framework: "bootstrap",
+#   styling: "SCSS"
+# })
+# message.save!
+# puts "Message Created"
 
 
 puts "Seeding Complete"
